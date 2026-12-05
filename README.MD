@@ -68,7 +68,7 @@ Make sure the following tools are installed:
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/PanagiotisGia-prog/Subscription-Tracker.git
 cd SubscriptionTracker
 ```
 
