@@ -1,0 +1,94 @@
+﻿@model IEnumerable<SubscriptionTracker.Models.Subscription>
+
+@{
+    ViewData["Title"] = "Subscriptions";
+}
+
+<h1>Your Subscription Expenses</h1>
+
+<div class="container">
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Service Name</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Billing Cycle</th>
+                <th>Subscribed Date</th>
+                <th>Next Billing Date</th>
+                <th>Active subscriptions</th>
+                <th>Autorenew Subscription</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var item in Model)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.ServiceCategory</td>
+                    <td>@item.Amount.ToString("C")</td>
+                    <td>@item.Cycle</td>
+                    <td>@item.StartDate.ToShortDateString()</td>
+                    <td>@(item.NextBillingDate?.ToShortDateString() ?? "-")</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge bg-success">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.Autorenew)
+                        {
+                            <span class="badge bg-success">Yes</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                    <td>@(item.Notes ?? "-")</td>
+                
+                    <td>
+                        <a asp-action="Edit" asp-route-id=@item.Id class="btn btn-warning">Edit</a>
+                        <a asp-action="Details" asp-route-id=@item.Id class="btn btn-primary">Details</a>
+                        <a asp-action="Delete" asp-route-id=@item.Id class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>Subscriptions Chart</h2>
+<div>
+  <canvas style="max-width: 450px; max-height: 450px;" id="myChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const ctx = document.getElementById('myChart');
+
+    fetch('/Subscriptions/SubChart')
+        .then(response => response.json())
+        .then(data => 
+        {
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.map(d => d.category),
+                    datasets: [{
+                        data: data.map(d => d.total),
+                    }]
+                },
+            });
+        })
+</script>
+ 
+ 

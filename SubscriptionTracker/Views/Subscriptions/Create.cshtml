@@ -1,0 +1,61 @@
+﻿@model SubscriptionTracker.Models.Subscription
+
+<div class="container">
+    <h2>Add Service</h2>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control"/>
+            <span asp-validation-for="Name" class=text-danger></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ServiceCategory" class="form-label"></label>
+            <select asp-for="ServiceCategory" class="form-select" asp-items="Html.GetEnumSelectList<Category>()">
+                <option value=>Select Category</option>
+            </select>
+            <span asp-validation-for="ServiceCategory" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="Amount" class="form-label"></label>
+            <input asp-for="Amount" class="form-control" step="0.01"/>
+            <span asp-validation-for="Amount" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Cycle" class="form-label"></label>
+            <select asp-for="Cycle" class="form-select" asp-items="Html.GetEnumSelectList<BillingCycle>()">
+                <option value="">Select Billing Cycle</option>
+            </select>
+            <span asp-validation-for="Cycle" class="text-danger"></span>
+        </div>
+        
+        <div class="mb-3">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" type="date"/>
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="IsActive" class="form-check-input"/>
+            <label asp-for="IsActive" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Autorenew" class="form-check-input"/>
+            <label asp-for="Autorenew" class="form-check-label"></label>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Subscription</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
