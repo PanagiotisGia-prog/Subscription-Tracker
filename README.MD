@@ -69,9 +69,6 @@ Make sure the following tools are installed:
 
 ```bash
 git clone https://github.com/PanagiotisGia-prog/Subscription-Tracker.git
-cd Subscription-Tracker/SubscriptionTracker
-dotnet restore
-dotnet run
 ```
 
 ### 2. Restore dependencies
